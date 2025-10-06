@@ -1,0 +1,57 @@
+{% extends 'myapp/base.html' %}
+{% block body %}
+
+<div class="container-fluid mt-4">
+    <div class="row mb-4">
+        <div class="col-md-12 text-center">
+            <div class="banner bg-primary text-white py-3 rounded">
+                <h1>Todo</h1>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Left column: Add Task -->
+        <div class="col-md-6">
+            <h4 class="mb-3">Add Task</h4>
+            <form class="p-3 shadow rounded" method="POST">
+                {% csrf_token %}
+                <div class="form-group mb-3">
+                    <input type="text" class="form-control" name="name" id="name" placeholder="Enter Task" required>
+                </div>
+                <div class="form-group mb-3">
+                    <input type="number" class="form-control" name="priority" id="priority" placeholder="Enter Task Priority" required>
+                </div>
+                <div class="form-group mb-3">
+                    <input type="date" class="form-control" name="date" id="date"  required>
+                </div>
+                <input class="btn btn-success" type="submit" value="Add Task">
+            </form>
+        </div>
+
+        <!-- Right column: Task List -->
+        <div class="col-md-6">
+            <h4 class="mb-3">Tasks to be Completed</h4>
+
+            {% if task_list %}
+                {% for task in task_list %}
+                    <div class="card mb-3 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ task.name }}</h5>
+                            <p><b>priority:{{task.priority}}</b></p>
+                            <p ><b>Date:{{task.date}}</b></p>
+                            <a class="btn btn-danger btn-sm" href="{% url 'delete' task.id %}">Done</a>
+                            <a class="btn btn-success btn-sm" href="{% url 'update' task.id %}">Update</a>
+                        </div>
+                    </div>
+                    
+                    <br>
+                {% endfor %}
+            {% else %}
+                <p class="text-muted">No tasks available.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+{% endblock %}
